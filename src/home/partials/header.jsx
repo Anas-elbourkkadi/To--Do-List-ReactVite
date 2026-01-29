@@ -22,7 +22,7 @@ let Header = () => {
                 <div key={i} className="py-4 px-5 flex  justify-between space-x-3  items-center border-b-2 border-gray-700">
                     <div className="flex items-center gap-x-3">
 
-                        <div onClick={() => toggle(i)} className="border-2 border-gray-500 rounded-full w-6 h-6 box-border flex items-center justify-center">
+                        <div onClick={() => toggle(i)} className="border-2 border-gray-500 rounded-full w-6 h-6 box-border flex items-center justify-center cursor-pointer">
                             {
                                 e.state && <IoMdCheckmark />
                             }
@@ -55,23 +55,10 @@ let Header = () => {
             </div>
             <div className="flex justify-center text-gray-500 relative ">
                 <input onChange={(e) => setValue(e.target.value)} value={vlaueInput} type="text" className="bg-[#25273c] outline-0 border-0 w-[38%] py-3 ps-10 shadow-black shadow-2xl" placeholder="create a new todo list" />
-                <button onClick={toDo} className="absolute right-4/12 top-3 cursor-pointer">added</button>
+                <button onClick={toDo} className="absolute right-4/12 top-1.25 cursor-pointer border-2 border-transparent focus:border-gray-500 px-3 py-1 rounded-full outline-0">added</button>
             </div>
             <div className="flex justify-center text-white " >
                 <div className=" bg-[#25273c] w-[38%] h-75 shadow-black shadow-2xl overflow-y-scroll">
-
-                    <div className="py-4 px-5 flex  justify-between space-x-3  items-center border-b-2 border-gray-700">
-                        <div className="flex items-center gap-x-3">
-
-                            <div className="border-2 border-gray-500 rounded-full w-6 h-6 box-border flex items-center justify-center">
-                                {/* <IoMdCheckmark /> */}
-                            </div>
-                            <p>the first task</p>
-                        </div>
-                        <div className=" text-gray-600">
-                            <button className="border-2 border-transparent  px-3 py-1 rounded-full hover:border-gray-500 cursor-pointer">delet</button>
-                        </div>
-                    </div>
 
                     {
                         craetTask()
