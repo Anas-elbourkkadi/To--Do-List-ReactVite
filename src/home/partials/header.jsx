@@ -5,22 +5,29 @@ import { useState } from "react";
 let Header = () => {
     const [vlaueInput, setValue] = useState('');
     const [valueList, setList] = useState([]);
-    const [done, setDone] = useState(false);
     const deletTask = (index) => {
         setList(valueList.filter((_, i) => i !== index));
     }
+    const toggle = (index) => {
+        setList(prev =>
+            prev.map((item, i) =>
+                i === index ? { ...item, state: !item.state } : item
+            )
+        );
+    }
+
     const craetTask = () => {
         return (
             valueList.map((e, i) => (
                 <div key={i} className="py-4 px-5 flex  justify-between space-x-3  items-center border-b-2 border-gray-700">
                     <div className="flex items-center gap-x-3">
 
-                        <div onClick={() => setDone(!done)} className="border-2 border-gray-500 rounded-full px-2 py-2 box-border">
+                        <div onClick={() => toggle(i)} className="border-2 border-gray-500 rounded-full w-6 h-6 box-border flex items-center justify-center">
                             {
-                                done && <IoMdCheckmark />
+                                e.state && <IoMdCheckmark />
                             }
                         </div>
-                        <p>{e}</p>
+                        <p className={`${e.state && "text-gray-700 line-through"}`}>{e.task}</p>
                     </div>
                     <div className=" text-gray-600">
                         <button onClick={() => deletTask(i)} className="border-2 border-transparent  px-3 py-1 rounded-full hover:border-gray-500 cursor-pointer">delet</button>
@@ -33,7 +40,7 @@ let Header = () => {
     }
     const toDo = () => {
         if (vlaueInput) {
-            setList([...valueList, vlaueInput]);
+            setList([...valueList, { task: vlaueInput, state: false }]);
             setValue('');
             console.log(valueList)
 
@@ -56,7 +63,7 @@ let Header = () => {
                     <div className="py-4 px-5 flex  justify-between space-x-3  items-center border-b-2 border-gray-700">
                         <div className="flex items-center gap-x-3">
 
-                            <div className="border-2 border-gray-500 rounded-full px-2 py-2 box-border">
+                            <div className="border-2 border-gray-500 rounded-full w-6 h-6 box-border flex items-center justify-center">
                                 {/* <IoMdCheckmark /> */}
                             </div>
                             <p>the first task</p>
